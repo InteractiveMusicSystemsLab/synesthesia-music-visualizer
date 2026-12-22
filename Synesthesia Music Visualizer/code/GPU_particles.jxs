@@ -1,0 +1,627 @@
+<jittershader name="fill-flat-quads">
+	<description>Default Shader </description>
+	
+	<param name="iPosition" type="vec3" state="POSITION" />
+	<param name="iVelocity" type="vec3" state="NORMAL" />
+	<param name="iColor" type="vec4" state="COLOR" />
+	
+	<param name="uTargetLow1" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uColorRGBLow1" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uYCenterLow1" type="float" default="0.0" />
+	<param name="uEmphasisLow1" type="float" default="1.0" />
+	<param name="uColorMagLow1" type="float" default="1.0" />
+	<param name="uForceAmtLow1" type="float" default="0.01" />
+	
+	<param name="uTargetLow2" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uColorRGBLow2" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uYCenterLow2" type="float" default="0.0" />
+	<param name="uEmphasisLow2" type="float" default="1.0" />
+	<param name="uColorMagLow2" type="float" default="1.0" />
+	<param name="uForceAmtLow2" type="float" default="0.01" />
+	
+	<param name="uTargetLow3" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uColorRGBLow3" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uYCenterLow3" type="float" default="0.0" />
+	<param name="uEmphasisLow3" type="float" default="1.0" />
+	<param name="uColorMagLow3" type="float" default="1.0" />
+	<param name="uForceAmtLow3" type="float" default="0.01" />
+	
+	<param name="uTargetLow4" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uColorRGBLow4" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uYCenterLow4" type="float" default="0.0" />
+	<param name="uEmphasisLow4" type="float" default="1.0" />
+	<param name="uColorMagLow4" type="float" default="1.0" />
+	<param name="uForceAmtLow4" type="float" default="0.01" />
+	
+	
+	<param name="uTargetMed1" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uColorRGBMed1" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uYCenterMed1" type="float" default="0.0" />
+	<param name="uEmphasisMed1" type="float" default="1.0" />
+	<param name="uColorMagMed1" type="float" default="1.0" />
+	<param name="uForceAmtMed1" type="float" default="0.01" />
+	
+	<param name="uTargetMed2" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uColorRGBMed2" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uYCenterMed2" type="float" default="0.0" />
+	<param name="uEmphasisMed2" type="float" default="1.0" />
+	<param name="uColorMagMed2" type="float" default="1.0" />
+	<param name="uForceAmtMed2" type="float" default="0.01" />
+	
+	<param name="uTargetMed3" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uColorRGBMed3" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uYCenterMed3" type="float" default="0.0" />
+	<param name="uEmphasisMed3" type="float" default="1.0" />
+	<param name="uColorMagMed3" type="float" default="1.0" />
+	<param name="uForceAmtMed3" type="float" default="0.01" />
+	
+	<param name="uTargetMed4" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uColorRGBMed4" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uYCenterMed4" type="float" default="0.0" />
+	<param name="uEmphasisMed4" type="float" default="1.0" />
+	<param name="uColorMagMed4" type="float" default="1.0" />
+	<param name="uForceAmtMed4" type="float" default="0.01" />
+	
+	
+	<param name="uTargetHigh1" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uColorRGBHigh1" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uYCenterHigh1" type="float" default="0.0" />
+	<param name="uEmphasisHigh1" type="float" default="1.0" />
+	<param name="uColorMagHigh1" type="float" default="1.0" />
+	<param name="uForceAmtHigh1" type="float" default="0.01" />
+	
+	<param name="uTargetHigh2" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uColorRGBHigh2" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uYCenterHigh2" type="float" default="0.0" />
+	<param name="uEmphasisHigh2" type="float" default="1.0" />
+	<param name="uColorMagHigh2" type="float" default="1.0" />
+	<param name="uForceAmtHigh2" type="float" default="0.01" />
+	
+	<param name="uTargetHigh3" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uColorRGBHigh3" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uYCenterHigh3" type="float" default="0.0" />
+	<param name="uEmphasisHigh3" type="float" default="1.0" />
+	<param name="uColorMagHigh3" type="float" default="1.0" />
+	<param name="uForceAmtHigh3" type="float" default="0.01" />
+	
+	<param name="uTargetHigh4" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uColorRGBHigh4" type="vec3" default="0.0 0.0 0.0" />
+	<param name="uYCenterHigh4" type="float" default="0.0" />
+	<param name="uEmphasisHigh4" type="float" default="1.0" />
+	<param name="uColorMagHigh4" type="float" default="1.0" />
+	<param name="uForceAmtHigh4" type="float" default="0.01" />
+	
+	
+	<param name="uColorSensitivity" type="float" default="1.0" />
+
+	
+	<language name="glsl" version="1.5">
+		
+		<bind param="iPosition" program="vp" />
+		<bind param="iVelocity" program="vp" />
+		<bind param="iColor" program="vp" />
+		
+		<bind param="uTargetLow1" program="vp" />
+		<bind param="uColorRGBLow1" program="vp" />
+		<bind param="uYCenterLow1" program="vp" />
+		<bind param="uEmphasisLow1" program="vp" />
+		<bind param="uColorMagLow1" program="vp" />
+		<bind param="uForceAmtLow1" program="vp" />
+
+		<bind param="uTargetLow2" program="vp" />
+		<bind param="uColorRGBLow2" program="vp" />
+		<bind param="uYCenterLow2" program="vp" />
+		<bind param="uEmphasisLow2" program="vp" />
+		<bind param="uColorMagLow2" program="vp" />
+		<bind param="uForceAmtLow2" program="vp" />
+		
+		<bind param="uTargetLow3" program="vp" />
+		<bind param="uColorRGBLow3" program="vp" />
+		<bind param="uYCenterLow3" program="vp" />
+		<bind param="uEmphasisLow3" program="vp" />
+		<bind param="uColorMagLow3" program="vp" />
+		<bind param="uForceAmtLow3" program="vp" />
+
+		<bind param="uTargetLow4" program="vp" />
+		<bind param="uColorRGBLow4" program="vp" />
+		<bind param="uYCenterLow4" program="vp" />
+		<bind param="uEmphasisLow4" program="vp" />
+		<bind param="uColorMagLow4" program="vp" />
+		<bind param="uForceAmtLow4" program="vp" />
+		
+		
+		<bind param="uTargetMed1" program="vp" />
+		<bind param="uColorRGBMed1" program="vp" />
+		<bind param="uYCenterMed1" program="vp" />
+		<bind param="uEmphasisMed1" program="vp" />
+		<bind param="uColorMagMed1" program="vp" />
+		<bind param="uForceAmtMed1" program="vp" />
+
+		<bind param="uTargetMed2" program="vp" />
+		<bind param="uColorRGBMed2" program="vp" />
+		<bind param="uYCenterMed2" program="vp" />
+		<bind param="uEmphasisMed2" program="vp" />
+		<bind param="uColorMagMed2" program="vp" />
+		<bind param="uForceAmtMed2" program="vp" />
+		
+		<bind param="uTargetMed3" program="vp" />
+		<bind param="uColorRGBMed3" program="vp" />
+		<bind param="uYCenterMed3" program="vp" />
+		<bind param="uEmphasisMed3" program="vp" />
+		<bind param="uColorMagMed3" program="vp" />
+		<bind param="uForceAmtMed3" program="vp" />
+
+		<bind param="uTargetMed4" program="vp" />
+		<bind param="uColorRGBMed4" program="vp" />
+		<bind param="uYCenterMed4" program="vp" />
+		<bind param="uEmphasisMed4" program="vp" />
+		<bind param="uColorMagMed4" program="vp" />
+		<bind param="uForceAmtMed4" program="vp" />
+		
+	
+		<bind param="uTargetHigh1" program="vp" />
+		<bind param="uColorRGBHigh1" program="vp" />
+		<bind param="uYCenterHigh1" program="vp" />
+		<bind param="uEmphasisHigh1" program="vp" />
+		<bind param="uColorMagHigh1" program="vp" />
+		<bind param="uForceAmtHigh1" program="vp" />
+
+		<bind param="uTargetHigh2" program="vp" />
+		<bind param="uColorRGBHigh2" program="vp" />
+		<bind param="uYCenterHigh2" program="vp" />
+		<bind param="uEmphasisHigh2" program="vp" />
+		<bind param="uColorMagHigh2" program="vp" />
+		<bind param="uForceAmtHigh2" program="vp" />
+		
+		<bind param="uTargetHigh3" program="vp" />
+		<bind param="uColorRGBHigh3" program="vp" />
+		<bind param="uYCenterHigh3" program="vp" />
+		<bind param="uEmphasisHigh3" program="vp" />
+		<bind param="uColorMagHigh3" program="vp" />
+		<bind param="uForceAmtHigh3" program="vp" />
+
+		<bind param="uTargetHigh4" program="vp" />
+		<bind param="uColorRGBHigh4" program="vp" />
+		<bind param="uYCenterHigh4" program="vp" />
+		<bind param="uEmphasisHigh4" program="vp" />
+		<bind param="uColorMagHigh4" program="vp" />
+		<bind param="uForceAmtHigh4" program="vp" />
+		
+		
+		<bind param="uColorSensitivity" program="vp" />
+		
+		<program name="vp" type="vertex">
+<![CDATA[
+#version 330 core
+
+uniform vec3 uTargetLow1;
+uniform vec3 uColorRGBLow1;
+uniform float uYCenterLow1;
+uniform float uEmphasisLow1;
+uniform float uForceAmtLow1;
+uniform float uColorMagLow1;
+
+uniform vec3 uTargetLow2;
+uniform vec3 uColorRGBLow2;
+uniform float uYCenterLow2;
+uniform float uEmphasisLow2;
+uniform float uForceAmtLow2;
+uniform float uColorMagLow2;
+
+uniform vec3 uTargetLow3;
+uniform vec3 uColorRGBLow3;
+uniform float uYCenterLow3;
+uniform float uEmphasisLow3;
+uniform float uForceAmtLow3;
+uniform float uColorMagLow3;
+
+uniform vec3 uTargetLow4;
+uniform vec3 uColorRGBLow4;
+uniform float uYCenterLow4;
+uniform float uEmphasisLow4;
+uniform float uForceAmtLow4;
+uniform float uColorMagLow4;
+
+
+uniform vec3 uTargetMed1;
+uniform vec3 uColorRGBMed1;
+uniform float uYCenterMed1;
+uniform float uEmphasisMed1;
+uniform float uForceAmtMed1;
+uniform float uColorMagMed1;
+
+uniform vec3 uTargetMed2;
+uniform vec3 uColorRGBMed2;
+uniform float uYCenterMed2;
+uniform float uEmphasisMed2;
+uniform float uForceAmtMed2;
+uniform float uColorMagMed2;
+
+uniform vec3 uTargetMed3;
+uniform vec3 uColorRGBMed3;
+uniform float uYCenterMed3;
+uniform float uEmphasisMed3;
+uniform float uForceAmtMed3;
+uniform float uColorMagMed3;
+
+uniform vec3 uTargetMed4;
+uniform vec3 uColorRGBMed4;
+uniform float uYCenterMed4;
+uniform float uEmphasisMed4;
+uniform float uForceAmtMed4;
+uniform float uColorMagMed4;
+
+
+uniform vec3 uTargetHigh1;
+uniform vec3 uColorRGBHigh1;
+uniform float uYCenterHigh1;
+uniform float uEmphasisHigh1;
+uniform float uForceAmtHigh1;
+uniform float uColorMagHigh1;
+
+uniform vec3 uTargetHigh2;
+uniform vec3 uColorRGBHigh2;
+uniform float uYCenterHigh2;
+uniform float uEmphasisHigh2;
+uniform float uForceAmtHigh2;
+uniform float uColorMagHigh2;
+
+uniform vec3 uTargetHigh3;
+uniform vec3 uColorRGBHigh3;
+uniform float uYCenterHigh3;
+uniform float uEmphasisHigh3;
+uniform float uForceAmtHigh3;
+uniform float uColorMagHigh3;
+
+uniform vec3 uTargetHigh4;
+uniform vec3 uColorRGBHigh4;
+uniform float uYCenterHigh4;
+uniform float uEmphasisHigh4;
+uniform float uForceAmtHigh4;
+uniform float uColorMagHigh4;
+
+uniform float uColorSensitivity; // the impact of the color
+
+
+vec3 cTarget; // the point for a group to follow
+vec3 cColorRGB; // the color for the group
+float cYCenter; // height of group
+float cEmphasis; // immediate change emphasis
+float cForceAmt; // instantaneous energy of grouped frequency bands as force to move particle group
+float cColorMag; // how bright is the color from averaged grouped frequency bands
+
+
+
+
+float emphasis; // connected to trigger (either 0 or 1)
+
+in vec3 iPosition;
+in vec3 iVelocity;
+in vec4 iColor;
+
+out vec3 oPosition;
+out vec3 oVelocity;
+out vec4 oColor;
+
+
+vec3 setCurrentTarget(float group){
+	if(group == 0.){
+		return uTargetLow1;
+	}
+	else if(group == 1.){
+		return uTargetLow2;
+	}
+	else if(group == 2.){
+		return uTargetLow3;
+	}
+	else if(group == 3.){
+		return uTargetLow4;
+	}
+	else if(group == 4.){
+		return uTargetMed1;
+	}
+	else if(group == 5.){
+		return uTargetMed2;
+	}
+	else if(group == 6.){
+		return uTargetMed3;
+	}
+	else if(group == 7.){
+		return uTargetMed4;
+	}
+	else if(group == 8.){
+		return uTargetHigh1;
+	}
+	else if(group == 9.){
+		return uTargetHigh2;
+	}
+	else if(group == 10.){
+		return uTargetHigh3;
+	}
+	else if(group == 11.){
+		return uTargetHigh4;
+	}
+	else{
+		return vec3(0.0, 0.0, 0.0);
+	}
+}
+
+vec3 setCurrentColorRBG(float group){
+	if(group == 0.){
+		return uColorRGBLow1;
+	}
+	else if(group == 1.){
+		return uColorRGBLow2;
+	}
+	else if(group == 2.){
+		return uColorRGBLow3;
+	}
+	else if(group == 3.){
+		return uColorRGBLow4;
+	}
+	else if(group == 4.){
+		return uColorRGBMed1;
+	}
+	else if(group == 5.){
+		return uColorRGBMed2;
+	}
+	else if(group == 6.){
+		return uColorRGBMed3;
+	}
+	else if(group == 7.){
+		return uColorRGBMed4;
+	}
+	else if(group == 8.){
+		return uColorRGBHigh1;
+	}
+	else if(group == 9.){
+		return uColorRGBHigh2;
+	}
+	else if(group == 10.){
+		return uColorRGBHigh3;
+	}
+	else if(group == 11.){
+		return uColorRGBHigh4;
+	}
+	else{
+		return vec3(0.0, 0.0, 0.0);
+	}
+}
+
+
+float setCurrentYCenter(float group){
+	if(group == 0.){
+		return uYCenterLow1;
+	}
+	else if(group == 1.){
+		return uYCenterLow2;
+	}
+	else if(group == 2.){
+		return uYCenterLow3;
+	}
+	else if(group == 3.){
+		return uYCenterLow4;
+	}
+	else if(group == 4.){
+		return uYCenterMed1;
+	}
+	else if(group == 5.){
+		return uYCenterMed2;
+	}
+	else if(group == 6.){
+		return uYCenterMed3;
+	}
+	else if(group == 7.){
+		return uYCenterMed4;
+	}
+	else if(group == 8.){
+		return uYCenterHigh1;
+	}
+	else if(group == 9.){
+		return uYCenterHigh2;
+	}
+	else if(group == 10.){
+		return uYCenterHigh3;
+	}
+	else if(group == 11.){
+		return uYCenterHigh4;
+	}
+	else{
+		return 0.0;
+	}
+}
+
+float setCurrentEphasis(float group){
+	if(group == 0.){
+		return uEmphasisLow1;
+	}
+	else if(group == 1.){
+		return uEmphasisLow2;
+	}
+	else if(group == 2.){
+		return uEmphasisLow3;
+	}
+	else if(group == 3.){
+		return uEmphasisLow4;
+	}
+	else if(group == 4.){
+		return uEmphasisMed1;
+	}
+	else if(group == 5.){
+		return uEmphasisMed2;
+	}
+	else if(group == 6.){
+		return uEmphasisMed3;
+	}
+	else if(group == 7.){
+		return uEmphasisMed4;
+	}
+	else if(group == 8.){
+		return uEmphasisHigh1;
+	}
+	else if(group == 9.){
+		return uEmphasisHigh2;
+	}
+	else if(group == 10.){
+		return uEmphasisHigh3;
+	}
+	else if(group == 11.){
+		return uEmphasisHigh4;
+	}
+	else{
+		return 0.0;
+	}
+}
+
+
+float setCurrentForceAmt(float group){
+	if(group == 0.){
+		return uForceAmtLow1;
+	}
+	else if(group == 1.){
+		return uForceAmtLow2;
+	}
+	else if(group == 2.){
+		return uForceAmtLow3;
+	}
+	else if(group == 3.){
+		return uForceAmtLow4;
+	}
+	else if(group == 4.){
+		return uForceAmtMed1;
+	}
+	else if(group == 5.){
+		return uForceAmtMed2;
+	}
+	else if(group == 6.){
+		return uForceAmtMed3;
+	}
+	else if(group == 7.){
+		return uForceAmtMed4;
+	}
+	else if(group == 8.){
+		return uForceAmtHigh1;
+	}
+	else if(group == 9.){
+		return uForceAmtHigh2;
+	}
+	else if(group == 10.){
+		return uForceAmtHigh3;
+	}
+	else if(group == 11.){
+		return uForceAmtHigh4;
+	}
+	else{
+		return 0.0;
+	}
+}
+
+float setCurrentColorMag(float group){
+	if(group == 0.){
+		return uColorMagLow1;
+	}
+	else if(group == 1.){
+		return uColorMagLow2;
+	}
+	else if(group == 2.){
+		return uColorMagLow3;
+	}
+	else if(group == 3.){
+		return uColorMagLow4;
+	}
+	else if(group == 4.){
+		return uColorMagMed1;
+	}
+	else if(group == 5.){
+		return uColorMagMed2;
+	}
+	else if(group == 6.){
+		return uColorMagMed3;
+	}
+	else if(group == 7.){
+		return uColorMagMed4;
+	}
+	else if(group == 8.){
+		return uColorMagHigh1;
+	}
+	else if(group == 9.){
+		return uColorMagHigh2;
+	}
+	else if(group == 10.){
+		return uColorMagHigh3;
+	}
+	else if(group == 11.){
+		return uColorMagHigh4;
+	}
+	else{
+		return 1.0;
+	}
+}
+
+
+void main() {
+	cTarget = setCurrentTarget(iColor.a);	
+	cColorRGB = setCurrentColorRBG(iColor.a); 
+	cYCenter = setCurrentYCenter(iColor.a); 
+	cEmphasis = setCurrentEphasis(iColor.a); 
+	cForceAmt = setCurrentForceAmt(iColor.a);
+	cColorMag = setCurrentColorMag(iColor.a);
+	
+	vec3 dir = cTarget - iPosition; // get the directon of each particle to target
+	vec3 normDir = normalize(dir); // set length between 0 and 1
+	float dist = length(dir); 
+
+		
+	if (cEmphasis == 0){
+		emphasis = 1.0;
+		}
+	else{
+		emphasis = 2.0;
+	}
+	
+	float accelForce = clamp(cForceAmt, .1, 1);
+
+	vec3 acc = normDir * .5*(emphasis*accelForce); // accelerate towards target by uForceAmt
+
+	
+	if (dist < 1){ // allow particles to drag behind
+			acc = 0*normDir;
+	} 
+	else if (dist < 6){ // bring close particles in slowly
+		acc /= 10*(1-accelForce/2)*(dist)*(dist) + 1.0;
+	}
+	else if(dist < 12){ // bring far particles in quickly
+		if(accelForce > .5){ // if the accelerationForce aka the average freq mag is high
+			acc *= .005*(dist - 1.5)*(dist - 1.5);
+		}
+		else{
+			acc *= .0001*(dist - 1.5)*(dist - 1.5);		
+		}
+	}
+	else{ // if really far awayy and wrapping, stop accelerating 
+		acc *= .0001*(dist - 1.5)*(dist - 1.5);
+	}
+	
+	
+	float dampen = clamp((1.09-accelForce), .98, 1);
+	
+	oVelocity = (iVelocity + acc) * dampen*vec3(1.0, dampen, 1.0); // slow down (dampening)
+		
+	oPosition = iPosition + oVelocity;
+	//oPosition = mod(oPosition + vec3(20.0, 6.0-cYCenter, 20.0), vec3(40.0, 12.0, 40.0)) - vec3(20.0, 6.0-cYCenter, 20.0); // wrap position
+	
+	oColor = vec4(cColorRGB.r, cColorRGB.g, cColorRGB.b, 0.0)*((cColorMag*cColorMag)*uColorSensitivity + .02);
+	oColor.a = iColor.a;
+}
+]]>
+		</program>
+		<program name="fp" type="fragment">
+<![CDATA[
+#version 330 core
+
+void main() {
+}	
+]]>
+		</program>
+	</language>
+</jittershader>
